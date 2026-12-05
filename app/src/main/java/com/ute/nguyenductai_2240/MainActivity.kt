@@ -49,12 +49,10 @@ class TheLuotAdapter(
     }
 }
 class MainActivity : AppCompatActivity() {
-
     private val edtMaQuay by lazy { findViewById<EditText>(R.id.edtMaQuay) }
     private val edtHoTen by lazy { findViewById<EditText>(R.id.edtHoTen) }
     private val edtSoLuot by lazy { findViewById<EditText>(R.id.edtSoLuot) }
     private val txtChon by lazy { findViewById<TextView>(R.id.txtDangChon) }
-
     private val ds = mutableListOf<TheLuot>()
     private lateinit var adapter: TheLuotAdapter
     private var dem = 0
@@ -65,12 +63,41 @@ class MainActivity : AppCompatActivity() {
         edtMaQuay.hint = "Mã quay"
 
         adapter = TheLuotAdapter(ds) { ma ->
-            maChon = ma
+            val t = ds.find { it.maThe_2240 == ma } ?: return@TheLuotAdapter
+            maChon = t.maThe_2240
+            txtChon.text = "Đang chọn: ${t.maThe_2240} - ${t.hoTen_2240} (${t.soLuot_2240} lượt)"
+            AlertDialog.Builder(this)
+                .setTitle("Chi tiết thẻ lượt")
+                .setMessage(
+                    "Mã thẻ: ${t.maThe_2240}\n" +
+                            "Họ tên: ${t.hoTen_2240}\n" +
+                            "Lượt gốc: ${t.soLuot_2240}\n" +
+                            "Tên viết tắt: ${t.tenVietTat_2240}\n" +
+                            "Nhóm phân loại: ${t.nhomPhanLoai_2240}"
+                )
+                .setPositiveButton("Đóng", null)
+                .show()
         }
-
         findViewById<RecyclerView>(R.id.rvThe).apply {
             layoutManager = LinearLayoutManager(this@MainActivity)
             adapter = this@MainActivity.adapter
         }
+        findViewById<Button>(R.id.btnThem).setOnClickListener { themThe_2240() }
+    }
+    fun themThe_2240() {
+        val ten = edtHoTen.text.toString().chuanHoaTen_2240()
+        val luot = edtSoLuot.text.toString().trim().toIntOrNull() ?: return
+        val item = TheLuot(
+            maThe_2240 = QuyTacThe_2240.taoMaThe_2240(++dem),
+            hoTen_2240 = ten,
+            soLuot_2240 = luot,
+            tenVietTat_2240 = ten.vietTatTen_2240(),
+            nhomPhanLoai_2240 = QuyTacThe_2240.phanLoai_2240(luot)
+        )
+        ds.add(item)
+        adapter.notifyItemInserted(ds.lastIndex)
+
+        edtHoTen.setText("")
+        edtSoLuot.setText("")
     }
 }
