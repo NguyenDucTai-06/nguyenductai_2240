@@ -1,10 +1,10 @@
 package com.ute.nguyenductai_2240
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.view.*
+import android.widget.*
+import androidx.appcompat.app.*
+import androidx.recyclerview.widget.*
 data class TheLuot(
     val maThe_2240: String,
     val hoTen_2240: String,
@@ -27,9 +27,50 @@ object QuyTacThe_2240 {
         else -> "Không hợp lệ"
     }
 }
+class TheLuotAdapter(
+    private val ds: List<TheLuot>,
+    private val onClick: (String) -> Unit
+) : RecyclerView.Adapter<TheLuotAdapter.VH>() {
+
+    class VH(v: View) : RecyclerView.ViewHolder(v) {
+        val t1: TextView = v.findViewById(android.R.id.text1)
+        val t2: TextView = v.findViewById(android.R.id.text2)
+    }
+    override fun onCreateViewHolder(p: ViewGroup, t: Int) =
+        VH(LayoutInflater.from(p.context).inflate(android.R.layout.simple_list_item_2, p, false))
+
+    override fun getItemCount() = ds.size
+
+    override fun onBindViewHolder(h: VH, pos: Int) {
+        val x = ds[pos]
+        h.t1.text = "${x.maThe_2240} · ${x.hoTen_2240} · ${x.soLuot_2240} lượt"
+        h.t2.text = "Viết tắt: ${x.tenVietTat_2240} | Nhóm: ${x.nhomPhanLoai_2240}"
+        h.itemView.setOnClickListener { onClick(x.maThe_2240) }
+    }
+}
 class MainActivity : AppCompatActivity() {
+
+    private val edtMaQuay by lazy { findViewById<EditText>(R.id.edtMaQuay) }
+    private val edtHoTen by lazy { findViewById<EditText>(R.id.edtHoTen) }
+    private val edtSoLuot by lazy { findViewById<EditText>(R.id.edtSoLuot) }
+    private val txtChon by lazy { findViewById<TextView>(R.id.txtDangChon) }
+
+    private val ds = mutableListOf<TheLuot>()
+    private lateinit var adapter: TheLuotAdapter
+    private var dem = 0
+    private var maChon: String? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        edtMaQuay.hint = "Mã quay"
+
+        adapter = TheLuotAdapter(ds) { ma ->
+            maChon = ma
+        }
+
+        findViewById<RecyclerView>(R.id.rvThe).apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            adapter = this@MainActivity.adapter
+        }
     }
 }
