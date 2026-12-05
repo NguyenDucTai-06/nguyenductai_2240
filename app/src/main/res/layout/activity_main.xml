@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <EditText
+    android:id="@+id/edtMaQuay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+        android:hint="Mã quay"
+    />
+    <EditText
+        android:id="@+id/edtHoTen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Họ tên chủ thể (2-40 kí tự) "
+        />
+
+    <EditText
+        android:id="@+id/edtSoLuot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Lượt gốc 1-9"
+        />
+
+    <EditText
+        android:id="@+id/btnThem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Thêm thẻ"
+        />
+
+    <EditText
+        android:id="@+id/txtDangChon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Đang chọn: chưa chọn"
+        />
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/rvThe"
+        android:layout_weight="1"
+
+</LinearLayout>
