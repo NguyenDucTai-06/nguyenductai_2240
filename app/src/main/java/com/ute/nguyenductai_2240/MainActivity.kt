@@ -100,4 +100,32 @@ class MainActivity : AppCompatActivity() {
         edtHoTen.setText("")
         edtSoLuot.setText("")
     }
+    fun themThe_2240() {
+        edtHoTen.error = null
+        edtSoLuot.error = null
+
+        val ten = edtHoTen.text.toString().chuanHoaTen_2240()
+        val luot = edtSoLuot.text.toString().trim().toIntOrNull()
+        val okTen = ten.length in 2..40
+        val okLuot = luot != null && luot in 1..9
+        if (!okTen || !okLuot) {
+            if (!okTen) edtHoTen.error = "Họ tên phải dài 2-40 ký tự"
+            if (!okLuot) edtSoLuot.error = "Lượt gốc phải là số nguyên 1-9"
+            return
+        }
+        val item = TheLuot(
+            maThe_2240 = QuyTacThe_2240.taoMaThe_2240(++dem),
+            hoTen_2240 = ten,
+            soLuot_2240 = luot!!,
+            tenVietTat_2240 = ten.vietTatTen_2240(),
+            nhomPhanLoai_2240 = QuyTacThe_2240.phanLoai_2240(luot)
+        )
+        ds.add(item)
+        adapter.notifyItemInserted(ds.lastIndex)
+        edtHoTen.setText("")
+        edtSoLuot.setText("")
+        edtHoTen.error = null
+        edtSoLuot.error = null
+    }
+
 }
